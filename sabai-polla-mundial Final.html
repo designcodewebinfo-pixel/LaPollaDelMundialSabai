@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sabai Polla Mundial 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#EFA020;--gold2:#D4880A;--gold-light:#FFCA5C;
+  --dark:#0B0700;--dark2:#130C00;--dark3:#1D1200;--dark4:#271800;
+  --surface:#382000;--surface2:#4A2C00;
+  --text:#F2E3C0;--text2:#C4A45A;--text3:#7A6030;
+  --green:#22C97A;--red:#E84545;
+  --radius:14px;--rsm:8px;--nav-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Nunito',sans-serif;background:var(--dark);color:var(--text);overscroll-behavior:none;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size:180px;opacity:0.45;}
+.app{position:relative;z-index:1;max-width:440px;margin:0 auto;height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+.screen{display:none;}
+.screen.active{display:flex;flex-direction:column;height:100%;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .25s ease forwards;}
+
+/* LOGIN */
+#screen-login{justify-content:flex-start;align-items:center;background:var(--dark);overflow-y:auto;padding-bottom:2rem;}
+.login-hero{width:100%;background:linear-gradient(180deg,var(--dark2) 0%,var(--dark) 100%);border-bottom:1px solid rgba(239,160,32,0.15);display:flex;flex-direction:column;align-items:center;padding:2.5rem 2rem 2rem;position:relative;overflow:hidden;}
+.login-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(239,160,32,0.18) 0%,transparent 70%);pointer-events:none;}
+.login-logo-wrap{position:relative;margin-bottom:1.2rem;}
+.login-logo-wrap::before{content:'';position:absolute;inset:-20px;background:radial-gradient(circle,rgba(239,160,32,0.25) 0%,transparent 70%);border-radius:50%;animation:glowPulse 3s ease-in-out infinite;}
+@keyframes glowPulse{0%,100%{opacity:0.6;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.login-logo{width:150px;height:auto;position:relative;z-index:1;filter:drop-shadow(0 4px 24px rgba(239,160,32,0.5));animation:logoFloat 4s ease-in-out infinite;}
+@keyframes logoFloat{0%,100%{transform:translateY(0px)}50%{transform:translateY(-5px)}}
+.login-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:4px;color:var(--gold-light);text-align:center;line-height:1;text-shadow:0 0 40px rgba(239,160,32,0.4);}
+.login-subtitle{font-size:0.75rem;letter-spacing:3px;color:var(--text3);text-transform:uppercase;margin-top:4px;text-align:center;}
+.login-body{width:100%;max-width:360px;padding:1.8rem 1.5rem 0;display:flex;flex-direction:column;gap:12px;}
+.field-group{display:flex;flex-direction:column;gap:5px;}
+.field-label{font-size:0.68rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);font-weight:700;}
+.field-input{background:var(--dark3);border:1.5px solid rgba(239,160,32,0.2);border-radius:var(--rsm);padding:13px 16px;color:var(--text);font-family:'Nunito',sans-serif;font-size:0.95rem;font-weight:500;outline:none;transition:border-color .2s,box-shadow .2s;}
+.field-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(239,160,32,0.12);}
+.field-input::placeholder{color:var(--text3);}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 50%,var(--gold2) 100%);color:var(--dark);font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;border:none;border-radius:var(--rsm);padding:14px;cursor:pointer;transition:opacity .2s,transform .1s,box-shadow .2s;box-shadow:0 4px 20px rgba(239,160,32,0.35);margin-top:4px;}
+.btn-gold:hover{opacity:0.92;}
+.btn-gold:active{transform:scale(0.98);}
+.btn-gold:disabled{opacity:0.5;cursor:not-allowed;}
+.login-err{font-size:0.78rem;color:var(--red);text-align:center;min-height:16px;font-weight:700;}
+.login-switch{font-size:0.8rem;color:var(--text3);text-align:center;}
+.login-switch a{color:var(--gold);cursor:pointer;font-weight:700;}
+.loading-overlay{position:fixed;inset:0;background:rgba(11,7,0,0.85);display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:12px;}
+.spinner{width:36px;height:36px;border:3px solid rgba(239,160,32,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-size:0.8rem;color:var(--text3);font-weight:700;letter-spacing:1px;}
+
+/* TOPBAR */
+.topbar{background:var(--dark2);border-bottom:1px solid rgba(239,160,32,0.15);padding:9px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.topbar-logo{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(239,160,32,0.4));flex-shrink:0;}
+.topbar-titles{flex:1;min-width:0;}
+.topbar-name{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:2px;color:var(--gold-light);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-sub{font-size:0.62rem;color:var(--text3);letter-spacing:1px;}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.pts-pill{background:var(--dark3);border:1.5px solid rgba(239,160,32,0.3);border-radius:20px;padding:3px 10px;font-size:0.72rem;font-weight:700;color:var(--gold-light);white-space:nowrap;}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--surface);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:800;color:var(--gold);cursor:pointer;flex-shrink:0;}
+
+/* MAIN */
+.main-scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.main-scroll::-webkit-scrollbar{display:none;}
+
+/* BOTTOM NAV */
+.bottom-nav{height:var(--nav-h);background:var(--dark2);border-top:1px solid rgba(239,160,32,0.15);display:flex;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0px);}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:6px 2px 4px;border:none;background:transparent;position:relative;}
+.nav-btn svg{width:21px;height:21px;stroke:var(--text3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s;}
+.nav-btn span{font-size:0.58rem;color:var(--text3);font-weight:700;letter-spacing:0.3px;transition:color .15s;}
+.nav-btn.active svg{stroke:var(--gold);}
+.nav-btn.active span{color:var(--gold);}
+.nav-btn.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:2px;background:var(--gold);border-radius:0 0 2px 2px;}
+
+/* TABS */
+.tab-panel{display:none;padding-bottom:16px;}
+.tab-panel.active{display:block;}
+
+/* SECTION */
+.section-hdr{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2.5px;color:var(--text2);}
+.section-link{font-size:0.75rem;color:var(--gold);font-weight:700;cursor:pointer;}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,var(--dark2) 0%,var(--dark3) 100%);border-bottom:1px solid rgba(239,160,32,0.12);padding:16px;position:relative;overflow:hidden;}
+.home-hero::after{content:'⚽';position:absolute;right:-10px;bottom:-10px;font-size:5rem;opacity:0.04;}
+.home-greeting{font-size:0.8rem;color:var(--text3);font-weight:600;letter-spacing:0.5px;}
+.home-rank-row{display:flex;align-items:baseline;gap:8px;margin-top:4px;}
+.home-rank-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold-light);line-height:1;text-shadow:0 0 24px rgba(239,160,32,0.3);}
+.home-rank-lbl{font-size:0.85rem;color:var(--text2);font-weight:600;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 16px 0;}
+.stat-card{background:var(--dark2);border:1px solid rgba(239,160,32,0.12);border-radius:var(--rsm);padding:14px 8px 12px;text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);line-height:1;}
+.stat-lbl{font-size:0.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:3px;font-weight:700;}
+
+/* MATCH CARD */
+.match-card{background:var(--dark2);border:1px solid rgba(239,160,32,0.1);border-radius:var(--radius);margin:0 16px 12px;overflow:hidden;}
+.match-meta{padding:8px 14px;border-bottom:1px solid rgba(239,160,32,0.07);display:flex;align-items:center;justify-content:space-between;}
+.match-meta-info{font-size:0.68rem;color:var(--text3);font-weight:600;}
+.match-badge{font-size:0.62rem;font-weight:800;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;}
+.badge-open{background:rgba(34,201,122,0.15);color:#4DD98A;border:1px solid rgba(34,201,122,0.3);}
+.badge-closed{background:rgba(255,255,255,0.05);color:var(--text3);border:1px solid rgba(255,255,255,0.08);}
+.match-body{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.team-col{display:flex;flex-direction:column;align-items:center;gap:5px;width:78px;}
+.team-flag{font-size:2rem;line-height:1;}
+.team-name{font-size:0.68rem;color:var(--text2);text-align:center;font-weight:700;line-height:1.2;}
+.match-mid{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;}
+.score-row{display:flex;align-items:center;gap:6px;}
+.score-inp{width:38px;height:38px;background:var(--dark3);border:1.5px solid rgba(239,160,32,0.2);border-radius:var(--rsm);text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text);outline:none;transition:border-color .2s,background .2s;-moz-appearance:textfield;}
+.score-inp::-webkit-outer-spin-button,.score-inp::-webkit-inner-spin-button{-webkit-appearance:none;}
+.score-inp:focus{border-color:var(--gold);}
+.score-inp.saved{background:rgba(239,160,32,0.1);border-color:var(--gold);color:var(--gold-light);}
+.score-inp:disabled{opacity:0.45;cursor:not-allowed;}
+.score-dash{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text3);}
+.result-btns{display:flex;gap:6px;}
+.rbtn{width:34px;height:28px;border:1.5px solid rgba(239,160,32,0.2);border-radius:6px;font-size:0.75rem;font-weight:800;color:var(--text3);background:transparent;cursor:pointer;transition:all .15s;}
+.rbtn:hover{border-color:var(--gold);color:var(--gold);}
+.rbtn.on{background:var(--gold);border-color:var(--gold);color:var(--dark);}
+.match-foot{padding:10px 14px;border-top:1px solid rgba(239,160,32,0.07);display:flex;align-items:center;gap:10px;}
+.btn-save{flex:1;background:var(--gold);border:none;border-radius:var(--rsm);padding:9px;font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:2px;color:var(--dark);cursor:pointer;transition:opacity .2s;}
+.btn-save:hover{opacity:0.88;}
+.btn-save:disabled{background:var(--surface);color:var(--text3);cursor:not-allowed;}
+.saved-lbl{font-size:0.72rem;color:var(--green);font-weight:700;display:flex;align-items:center;gap:4px;}
+
+/* GROUP TABS */
+.group-strip{display:flex;overflow-x:auto;gap:7px;padding:14px 16px 0;scrollbar-width:none;}
+.group-strip::-webkit-scrollbar{display:none;}
+.gtab{white-space:nowrap;padding:6px 15px;border-radius:20px;font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:1.5px;border:1.5px solid rgba(239,160,32,0.2);color:var(--text3);cursor:pointer;transition:all .15s;flex-shrink:0;}
+.gtab.on{background:var(--gold);color:var(--dark);border-color:var(--gold);}
+
+/* RANKING */
+.rank-list{padding:0 16px;}
+.rank-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(239,160,32,0.07);}
+.rank-row.me{background:rgba(239,160,32,0.06);margin:0 -16px;padding:13px 16px;border-radius:8px;}
+.rank-pos{width:26px;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;text-align:center;flex-shrink:0;}
+.pos-1{color:#FFD700;text-shadow:0 0 12px rgba(255,215,0,0.5);}
+.pos-2{color:#C0C0C0;}
+.pos-3{color:#CD7F32;}
+.rank-av{width:38px;height:38px;border-radius:50%;background:var(--surface);border:2px solid rgba(239,160,32,0.25);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:800;color:var(--gold-light);flex-shrink:0;}
+.rank-av.me{border-color:var(--gold);background:rgba(239,160,32,0.12);}
+.rank-info{flex:1;min-width:0;}
+.rank-uname{font-size:0.88rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rank-uname.me{color:var(--gold);}
+.rank-detail{font-size:0.66rem;color:var(--text3);margin-top:2px;font-weight:600;}
+.rank-pts-col{text-align:right;flex-shrink:0;}
+.rank-pts-n{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);}
+.rank-pts-l{font-size:0.6rem;color:var(--text3);font-weight:700;letter-spacing:0.5px;}
+
+/* PREMIOS */
+.prizes-wrap{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;}
+.prize-card{background:var(--dark2);border:1px solid rgba(239,160,32,0.12);border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:14px;}
+.prize-card.gold{border-color:rgba(255,215,0,0.35);background:linear-gradient(135deg,var(--dark3),var(--dark2));}
+.prize-icon{font-size:2.4rem;width:52px;text-align:center;flex-shrink:0;}
+.prize-info{flex:1;min-width:0;}
+.prize-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:1.5px;color:var(--gold-light);}
+.prize-desc{font-size:0.78rem;color:var(--text2);margin-top:3px;line-height:1.4;}
+.prize-tag{background:rgba(239,160,32,0.12);border:1px solid rgba(239,160,32,0.3);border-radius:var(--rsm);padding:5px 10px;font-family:'Bebas Neue',sans-serif;font-size:0.9rem;color:var(--gold);flex-shrink:0;}
+.pts-table{background:var(--dark2);border:1px solid rgba(239,160,32,0.1);border-radius:var(--radius);padding:14px;margin:0 16px;}
+.pts-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(239,160,32,0.06);font-size:0.82rem;color:var(--text2);font-weight:600;}
+.pts-row:last-child{border-bottom:none;}
+.pts-tag{background:rgba(239,160,32,0.15);color:var(--gold);font-weight:800;font-size:0.78rem;padding:3px 9px;border-radius:6px;}
+
+/* PERFIL */
+.profile-card{background:var(--dark2);border:1px solid rgba(239,160,32,0.12);border-radius:var(--radius);margin:16px;padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;overflow:hidden;}
+.profile-card::before{content:'';position:absolute;top:0;left:0;right:0;height:80px;background:linear-gradient(135deg,rgba(239,160,32,0.08),transparent);}
+.profile-av-big{width:72px;height:72px;border-radius:50%;background:var(--surface);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:var(--gold);box-shadow:0 0 24px rgba(239,160,32,0.3);position:relative;z-index:1;}
+.profile-uname{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;color:var(--gold-light);position:relative;z-index:1;}
+.profile-since{font-size:0.72rem;color:var(--text3);font-weight:600;}
+.btn-logout{width:100%;background:transparent;border:1.5px solid rgba(232,69,69,0.4);border-radius:var(--rsm);padding:12px;color:#F08080;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;cursor:pointer;transition:background .2s;margin-top:4px;}
+.btn-logout:hover{background:rgba(232,69,69,0.1);}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--dark3);border:1.5px solid rgba(239,160,32,0.35);border-radius:10px;padding:10px 20px;font-size:0.82rem;font-weight:700;color:var(--text);white-space:nowrap;opacity:0;transition:all .3s ease;z-index:9999;pointer-events:none;box-shadow:0 8px 32px rgba(0,0,0,0.5);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.empty-state{text-align:center;padding:40px 20px;color:var(--text3);font-size:0.85rem;font-weight:600;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading" style="display:none">
+  <div class="spinner"></div>
+  <div class="loading-txt">CARGANDO...</div>
+</div>
+
+<!-- LOGIN -->
+<div id="screen-login" class="screen active">
+  <div class="login-hero">
+    <div class="login-logo-wrap">
+      <img class="login-logo" src="data:image/png;base64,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" alt="Sabai Beer">
+    </div>
+    <div class="login-title">POLLA MUNDIAL</div>
+    <div class="login-subtitle">Sabai Beer · FIFA 2026</div>
+  </div>
+  <div class="login-body" id="form-login">
+    <div class="field-group">
+      <div class="field-label">Usuario</div>
+      <input class="field-input" id="li-user" type="text" placeholder="tu_usuario" autocomplete="off" autocorrect="off" autocapitalize="off">
+    </div>
+    <div class="field-group">
+      <div class="field-label">Contraseña</div>
+      <input class="field-input" id="li-pass" type="password" placeholder="••••••">
+    </div>
+    <div class="login-err" id="li-err"></div>
+    <button class="btn-gold" id="li-btn" onclick="doLogin()">ENTRAR AL MUNDIAL</button>
+    <div class="login-switch">¿Sin cuenta? <a onclick="swapForm('register')">Regístrate aquí</a></div>
+  </div>
+  <div class="login-body" id="form-register" style="display:none">
+    <div class="field-group">
+      <div class="field-label">Usuario</div>
+      <input class="field-input" id="rg-user" type="text" placeholder="tu_usuario" autocomplete="off" autocorrect="off" autocapitalize="off">
+    </div>
+    <div class="field-group">
+      <div class="field-label">Nombre completo</div>
+      <input class="field-input" id="rg-name" type="text" placeholder="Tu nombre">
+    </div>
+    <div class="field-group">
+      <div class="field-label">Contraseña</div>
+      <input class="field-input" id="rg-pass" type="password" placeholder="••••••">
+    </div>
+    <div class="login-err" id="rg-err"></div>
+    <button class="btn-gold" id="rg-btn" onclick="doRegister()">CREAR CUENTA</button>
+    <div class="login-switch">¿Ya tienes cuenta? <a onclick="swapForm('login')">Inicia sesión</a></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="screen-app" class="screen">
+  <div class="topbar">
+    <img class="topbar-logo" src="data:image/png;base64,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" alt="Sabai">
+    <div class="topbar-titles">
+      <div class="topbar-name">SABAI POLLA MUNDIAL</div>
+      <div class="topbar-sub">FIFA WORLD CUP 2026</div>
+    </div>
+    <div class="topbar-right">
+      <span class="pts-pill" id="tb-pts">0 pts</span>
+      <div class="avatar" id="tb-av" onclick="goTab('perfil')">?</div>
+    </div>
+  </div>
+
+  <div class="main-scroll" id="main-scroll">
+
+    <!-- HOME -->
+    <div class="tab-panel active" id="tab-home">
+      <div class="home-hero">
+        <div class="home-greeting" id="home-greet">¡Bienvenido!</div>
+        <div class="home-rank-row">
+          <div class="home-rank-num" id="home-rank">#–</div>
+          <div class="home-rank-lbl">en el ranking</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="h-aciertos">0</div><div class="stat-lbl">Aciertos</div></div>
+        <div class="stat-card"><div class="stat-num" id="h-exactos">0</div><div class="stat-lbl">Exactos</div></div>
+        <div class="stat-card"><div class="stat-num" id="h-pts">0</div><div class="stat-lbl">Puntos</div></div>
+      </div>
+      <div class="section-hdr" style="margin-top:4px">
+        <div class="section-title">Próximos partidos</div>
+        <span class="section-link" onclick="goTab('partidos')">Ver todos →</span>
+      </div>
+      <div id="home-matches"></div>
+    </div>
+
+    <!-- PARTIDOS -->
+    <div class="tab-panel" id="tab-partidos">
+      <div class="group-strip" id="group-strip"></div>
+      <div style="height:12px"></div>
+      <div id="partidos-list"></div>
+    </div>
+
+    <!-- RANKING -->
+    <div class="tab-panel" id="tab-ranking">
+      <div class="section-hdr"><div class="section-title">🏆 Tabla de Líderes</div></div>
+      <div class="rank-list" id="rank-list"></div>
+    </div>
+
+    <!-- PREMIOS -->
+    <div class="tab-panel" id="tab-premios">
+      <div class="section-hdr"><div class="section-title">🍺 Premios Sabai</div></div>
+      <div class="prizes-wrap">
+        <div class="prize-card gold">
+          <div class="prize-icon">🥇</div>
+          <div class="prize-info"><div class="prize-title">Campeón de la Polla</div><div class="prize-desc">Caja 24 botellas Sabai Beer · Premio principal</div></div>
+          <div class="prize-tag">1er</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-icon">🥈</div>
+          <div class="prize-info"><div class="prize-title">Sub-campeón</div><div class="prize-desc">6-pack Sabai + noche VIP en el bar</div></div>
+          <div class="prize-tag">2do</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-icon">🥉</div>
+          <div class="prize-info"><div class="prize-title">Tercer lugar</div><div class="prize-desc">3 cervezas Sabai gratis en el bar</div></div>
+          <div class="prize-tag">3ro</div>
+        </div>
+        <div class="prize-card">
+          <div class="prize-icon">⚡</div>
+          <div class="prize-info"><div class="prize-title">Resultado Exacto</div><div class="prize-desc">1 Sabai por cada pronóstico exacto acumulado</div></div>
+          <div class="prize-tag">Bono</div>
+        </div>
+      </div>
+      <div class="section-hdr"><div class="section-title">Sistema de puntos</div></div>
+      <div class="pts-table">
+        <div class="pts-row"><span>Ganador / empate correcto</span><span class="pts-tag">+2 pts</span></div>
+        <div class="pts-row"><span>Ganador + diferencia de goles exacta</span><span class="pts-tag">+3 pts</span></div>
+        <div class="pts-row"><span>Marcador exacto (ambos goles)</span><span class="pts-tag">+5 pts</span></div>
+        <div class="pts-row"><span>Sin acierto</span><span class="pts-tag">0 pts</span></div>
+      </div>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="tab-panel" id="tab-perfil">
+      <div class="profile-card">
+        <div class="profile-av-big" id="pf-av">?</div>
+        <div class="profile-uname" id="pf-name">–</div>
+        <div class="profile-since">Jugador Sabai · Mundial 2026</div>
+      </div>
+      <div class="stats-grid" style="margin-bottom:16px">
+        <div class="stat-card"><div class="stat-num" id="pf-aciertos">0</div><div class="stat-lbl">Aciertos</div></div>
+        <div class="stat-card"><div class="stat-num" id="pf-exactos">0</div><div class="stat-lbl">Exactos</div></div>
+        <div class="stat-card"><div class="stat-num" id="pf-pts">0</div><div class="stat-lbl">Puntos</div></div>
+      </div>
+      <div style="padding:0 16px">
+        <button class="btn-logout" onclick="doLogout()">CERRAR SESIÓN</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="goTab('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-btn" id="nav-partidos" onclick="goTab('partidos')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <span>Partidos</span>
+    </button>
+    <button class="nav-btn" id="nav-ranking" onclick="goTab('ranking')">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Ranking</span>
+    </button>
+    <button class="nav-btn" id="nav-premios" onclick="goTab('premios')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      <span>Premios</span>
+    </button>
+    <button class="nav-btn" id="nav-perfil" onclick="goTab('perfil')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Perfil</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL = "https://exqvlmfikdvijnypnkbw.supabase.co";
+const SB_KEY = "sb_publishable_xvhN8OnE1D4WZI1FMgq0IA_HDYC46m8";
+
+const MATCHES = [
+  {id:1,group:'A',home:'🇲🇽 México',away:'🇪🇨 Ecuador',date:'11 Jun',time:'15:00',status:'open'},
+  {id:2,group:'A',home:'🇺🇸 Estados Unidos',away:'🇨🇦 Canadá',date:'11 Jun',time:'18:00',status:'open'},
+  {id:3,group:'B',home:'🇧🇷 Brasil',away:'🇦🇷 Argentina',date:'12 Jun',time:'15:00',status:'open'},
+  {id:4,group:'B',home:'🇨🇴 Colombia',away:'🇺🇾 Uruguay',date:'12 Jun',time:'18:00',status:'open'},
+  {id:5,group:'C',home:'🇫🇷 Francia',away:'🇩🇪 Alemania',date:'13 Jun',time:'14:00',status:'open'},
+  {id:6,group:'C',home:'🇪🇸 España',away:'🇵🇹 Portugal',date:'13 Jun',time:'17:00',status:'open'},
+  {id:7,group:'D',home:'🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra',away:'🇮🇹 Italia',date:'14 Jun',time:'14:00',status:'open'},
+  {id:8,group:'D',home:'🇳🇱 Países Bajos',away:'🇧🇪 Bélgica',date:'14 Jun',time:'17:00',status:'open'},
+  {id:9,group:'E',home:'🇯🇵 Japón',away:'🇰🇷 Corea del Sur',date:'15 Jun',time:'13:00',status:'open'},
+  {id:10,group:'E',home:'🇦🇺 Australia',away:'🇸🇦 Arabia Saudita',date:'15 Jun',time:'16:00',status:'open'},
+  {id:11,group:'F',home:'🇳🇬 Nigeria',away:'🇸🇳 Senegal',date:'16 Jun',time:'13:00',status:'open'},
+  {id:12,group:'F',home:'🇲🇦 Marruecos',away:'🇬🇭 Ghana',date:'16 Jun',time:'16:00',status:'open'},
+  {id:13,group:'G',home:'🇷🇸 Serbia',away:'🇨🇭 Suiza',date:'17 Jun',time:'14:00',status:'open'},
+  {id:14,group:'G',home:'🇭🇷 Croacia',away:'🇩🇰 Dinamarca',date:'17 Jun',time:'17:00',status:'open'},
+  {id:15,group:'H',home:'🇸🇦 Arabia Saudita',away:'🇶🇦 Qatar',date:'18 Jun',time:'14:00',status:'open'},
+  {id:16,group:'H',home:'🇮🇷 Irán',away:'🇮🇶 Iraq',date:'18 Jun',time:'17:00',status:'open'},
+];
+const GROUPS=[...new Set(MATCHES.map(m=>m.group))];
+let curUser=null,curGroup='A',curTab='home',allPicks={};
+
+async function sbGet(table,params=''){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}?${params}`,{
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'}
+  });
+  return r.json();
+}
+async function sbPost(table,body){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}`,{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'},
+    body:JSON.stringify(body)
+  });
+  return r.json();
+}
+async function sbUpsert(table,body){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}`,{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=representation'},
+    body:JSON.stringify(body)
+  });
+  return r.json();
+}
+
+function showLoad(v){document.getElementById('loading').style.display=v?'flex':'none';}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+function swapForm(f){
+  document.getElementById('form-login').style.display=f==='login'?'flex':'none';
+  document.getElementById('form-register').style.display=f==='register'?'flex':'none';
+}
+
+async function doLogin(){
+  const u=document.getElementById('li-user').value.trim().toLowerCase();
+  const p=document.getElementById('li-pass').value;
+  const err=document.getElementById('li-err');
+  if(!u||!p){err.textContent='Completa todos los campos';return;}
+  const btn=document.getElementById('li-btn');
+  btn.disabled=true;btn.textContent='VERIFICANDO...';showLoad(true);
+  try{
+    const rows=await sbGet('usuarios',`username=eq.${u}&select=*`);
+    if(!rows||rows.length===0){err.textContent='Usuario no encontrado';return;}
+    if(rows[0].password!==p){err.textContent='Contraseña incorrecta';return;}
+    err.textContent='';curUser=rows[0];
+    try{localStorage.setItem('spm_session',JSON.stringify({username:rows[0].username,nombre:rows[0].nombre,password:rows[0].password}));}catch{}
+    await launchApp();
+  }catch(e){err.textContent='Error de conexión. Intenta de nuevo.';console.error(e);}
+  finally{btn.disabled=false;btn.textContent='ENTRAR AL MUNDIAL';showLoad(false);}
+}
+
+async function doRegister(){
+  const u=document.getElementById('rg-user').value.trim().toLowerCase();
+  const n=document.getElementById('rg-name').value.trim();
+  const p=document.getElementById('rg-pass').value;
+  const err=document.getElementById('rg-err');
+  if(!u||!n||!p){err.textContent='Completa todos los campos';return;}
+  if(u.length<3){err.textContent='Usuario: mínimo 3 caracteres';return;}
+  const btn=document.getElementById('rg-btn');
+  btn.disabled=true;btn.textContent='CREANDO...';showLoad(true);
+  try{
+    const existe=await sbGet('usuarios',`username=eq.${u}&select=username`);
+    if(existe&&existe.length>0){err.textContent='Ese usuario ya existe';return;}
+    const nuevo=await sbPost('usuarios',{username:u,nombre:n,password:p});
+    if(nuevo&&nuevo[0]){
+      err.textContent='';curUser=nuevo[0];
+      try{localStorage.setItem('spm_session',JSON.stringify({username:u,nombre:n,password:p}));}catch{}
+      await launchApp();
+    }else{err.textContent='Error al crear cuenta. Intenta de nuevo.';}
+  }catch(e){err.textContent='Error de conexión.';console.error(e);}
+  finally{btn.disabled=false;btn.textContent='CREAR CUENTA';showLoad(false);}
+}
+
+async function doLogout(){
+  curUser=null;allPicks={};
+  try{localStorage.removeItem('spm_session');}catch{}
+  document.getElementById('screen-login').classList.add('active');
+  document.getElementById('screen-app').classList.remove('active');
+  document.getElementById('li-user').value='';
+  document.getElementById('li-pass').value='';
+  document.getElementById('li-err').textContent='';
+}
+
+async function launchApp(){
+  document.getElementById('screen-login').classList.remove('active');
+  document.getElementById('screen-app').classList.add('active');
+  showLoad(true);
+  await loadAllPicks();
+  showLoad(false);
+  refreshTopbar();
+  renderGroupStrip();
+  goTab('home');
+}
+
+async function loadAllPicks(){
+  try{
+    const rows=await sbGet('picks','select=*');
+    allPicks={};
+    if(rows&&rows.length){
+      rows.forEach(r=>{
+        if(!allPicks[r.username])allPicks[r.username]={};
+        allPicks[r.username][r.match_id]={resultado:r.resultado,hs:r.goles_local,as:r.goles_visita};
+      });
+    }
+  }catch(e){console.error('loadPicks',e);}
+}
+
+function calcStats(picks){
+  let pts=0,aciertos=0,exactos=0;
+  MATCHES.forEach(m=>{
+    const p=picks&&picks[m.id];if(!p||!m.result)return;
+    const r=m.result;
+    if(p.resultado===r.resultado){
+      aciertos++;pts+=2;
+      if(p.hs!==null&&p.hs!==undefined&&p.as!==null&&p.as!==undefined&&parseInt(p.hs)===r.hs&&parseInt(p.as)===r.as){exactos++;pts+=3;}
+    }
+  });
+  return{pts,aciertos,exactos};
+}
+
+function refreshTopbar(){
+  if(!curUser)return;
+  const s=calcStats(allPicks[curUser.username]||{});
+  document.getElementById('tb-pts').textContent=s.pts+' pts';
+  document.getElementById('tb-av').textContent=curUser.nombre.charAt(0).toUpperCase();
+}
+
+function updateHomeStats(){
+  if(!curUser)return;
+  const s=calcStats(allPicks[curUser.username]||{});
+  document.getElementById('h-aciertos').textContent=s.aciertos;
+  document.getElementById('h-exactos').textContent=s.exactos;
+  document.getElementById('h-pts').textContent=s.pts;
+  document.getElementById('tb-pts').textContent=s.pts+' pts';
+  const users=Object.keys(allPicks);
+  const ranked=users.map(u=>{return{u,...calcStats(allPicks[u])}}).sort((a,b)=>b.pts-a.pts);
+  const pos=ranked.findIndex(r=>r.u===curUser.username)+1;
+  document.getElementById('home-rank').textContent=pos>0?'#'+pos:'#1';
+}
+
+function renderCard(m,container){
+  const myPicks=allPicks[curUser.username]||{};
+  const p=myPicks[m.id]||{};
+  const open=m.status==='open';
+  const hasPick=p.resultado!==undefined;
+  const div=document.createElement('div');div.className='match-card fade-up';
+  div.innerHTML=`
+    <div class="match-meta">
+      <span class="match-meta-info">📅 ${m.date} · ${m.time} · Grupo ${m.group}</span>
+      <span class="match-badge ${open?'badge-open':'badge-closed'}">${open?'Abierto':'Cerrado'}</span>
+    </div>
+    <div class="match-body">
+      <div class="team-col">
+        <div class="team-flag">${m.home.split(' ')[0]}</div>
+        <div class="team-name">${m.home.split(' ').slice(1).join(' ')}</div>
+      </div>
+      <div class="match-mid">
+        <div class="score-row">
+          <input class="score-inp ${p.hs!==undefined&&p.hs!==null?'saved':''}" id="hs-${m.id}" type="number" min="0" max="20" value="${p.hs!==undefined&&p.hs!==null?p.hs:''}" placeholder="?" ${!open?'disabled':''}>
+          <span class="score-dash">:</span>
+          <input class="score-inp ${p.as!==undefined&&p.as!==null?'saved':''}" id="as-${m.id}" type="number" min="0" max="20" value="${p.as!==undefined&&p.as!==null?p.as:''}" placeholder="?" ${!open?'disabled':''}>
+        </div>
+        <div class="result-btns">
+          <button class="rbtn ${p.resultado==='1'?'on':''}" id="rb1-${m.id}" ${open?`onclick="pick(${m.id},'1')"`:'disabled'}>1</button>
+          <button class="rbtn ${p.resultado==='X'?'on':''}" id="rbX-${m.id}" ${open?`onclick="pick(${m.id},'X')"`:'disabled'}>X</button>
+          <button class="rbtn ${p.resultado==='2'?'on':''}" id="rb2-${m.id}" ${open?`onclick="pick(${m.id},'2')"`:'disabled'}>2</button>
+        </div>
+      </div>
+      <div class="team-col">
+        <div class="team-flag">${m.away.split(' ')[0]}</div>
+        <div class="team-name">${m.away.split(' ').slice(1).join(' ')}</div>
+      </div>
+    </div>
+    <div class="match-foot">
+      ${open?`<button class="btn-save" onclick="savePick(${m.id})">GUARDAR</button>`:`<div class="saved-lbl">${hasPick?'✓ Guardado':'Partido cerrado'}</div>`}
+    </div>`;
+  container.appendChild(div);
+}
+
+function pick(mid,val){
+  ['1','X','2'].forEach(v=>{const el=document.getElementById('rb'+v+'-'+mid);if(el)el.classList.toggle('on',v===val);});
+}
+
+async function savePick(mid){
+  const on=document.querySelector('#rb1-'+mid+'.on,#rbX-'+mid+'.on,#rb2-'+mid+'.on');
+  if(!on){showToast('Elige 1, X o 2 primero');return;}
+  const hsEl=document.getElementById('hs-'+mid);
+  const asEl=document.getElementById('as-'+mid);
+  const btn=document.querySelector(`[onclick="savePick(${mid})"]`);
+  if(btn){btn.disabled=true;btn.textContent='GUARDANDO...';}
+  try{
+    const data={username:curUser.username,match_id:mid,resultado:on.textContent,goles_local:hsEl.value!==''?parseInt(hsEl.value):null,goles_visita:asEl.value!==''?parseInt(asEl.value):null};
+    await sbUpsert('picks',data);
+    if(!allPicks[curUser.username])allPicks[curUser.username]={};
+    allPicks[curUser.username][mid]={resultado:on.textContent,hs:data.goles_local,as:data.goles_visita};
+    if(hsEl)hsEl.classList.add('saved');
+    if(asEl)asEl.classList.add('saved');
+    refreshTopbar();updateHomeStats();
+    showToast('🍺 Pronóstico guardado');
+  }catch(e){showToast('Error al guardar');console.error(e);}
+  finally{if(btn){btn.disabled=false;btn.textContent='GUARDAR';}}
+}
+
+function renderGroupStrip(){
+  const s=document.getElementById('group-strip');if(!s)return;s.innerHTML='';
+  GROUPS.forEach(g=>{
+    const t=document.createElement('div');t.className='gtab'+(g===curGroup?' on':'');
+    t.textContent='Grupo '+g;
+    t.onclick=()=>{curGroup=g;renderGroupStrip();renderPartidos();};
+    s.appendChild(t);
+  });
+}
+
+function renderPartidos(){
+  const l=document.getElementById('partidos-list');if(!l)return;l.innerHTML='';
+  MATCHES.filter(m=>m.group===curGroup).forEach(m=>renderCard(m,l));
+}
+
+async function renderRanking(){
+  const l=document.getElementById('rank-list');if(!l)return;
+  l.innerHTML='<div class="empty-state">Cargando ranking...</div>';
+  showLoad(true);
+  await loadAllPicks();
+  showLoad(false);
+  l.innerHTML='';
+  try{
+    const usuarios=await sbGet('usuarios','select=username,nombre');
+    if(!usuarios||usuarios.length===0){l.innerHTML='<div class="empty-state">No hay jugadores aún</div>';return;}
+    const ranked=usuarios.map(u=>{return{...u,...calcStats(allPicks[u.username]||{})}}).sort((a,b)=>b.pts-a.pts);
+    ranked.forEach((r,i)=>{
+      const pos=i+1;const me=r.username===curUser.username;
+      const pc=pos===1?'pos-1':pos===2?'pos-2':pos===3?'pos-3':'';
+      const row=document.createElement('div');row.className='rank-row'+(me?' me':'');
+      row.innerHTML=`
+        <div class="rank-pos ${pc}">${pos}</div>
+        <div class="rank-av ${me?'me':''}">${r.nombre.charAt(0).toUpperCase()}</div>
+        <div class="rank-info">
+          <div class="rank-uname ${me?'me':''}">${r.nombre}${me?' (tú)':''}</div>
+          <div class="rank-detail">${r.aciertos} aciertos · ${r.exactos} exactos</div>
+        </div>
+        <div class="rank-pts-col"><div class="rank-pts-n">${r.pts}</div><div class="rank-pts-l">pts</div></div>`;
+      l.appendChild(row);
+    });
+  }catch(e){l.innerHTML='<div class="empty-state">Error cargando ranking</div>';console.error(e);}
+}
+
+function renderProfile(){
+  if(!curUser)return;
+  const s=calcStats(allPicks[curUser.username]||{});
+  document.getElementById('pf-av').textContent=curUser.nombre.charAt(0).toUpperCase();
+  document.getElementById('pf-name').textContent=curUser.nombre.toUpperCase();
+  document.getElementById('pf-aciertos').textContent=s.aciertos;
+  document.getElementById('pf-exactos').textContent=s.exactos;
+  document.getElementById('pf-pts').textContent=s.pts;
+}
+
+async function goTab(tab){
+  curTab=tab;
+  ['home','partidos','ranking','premios','perfil'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('nav-'+t).classList.toggle('active',t===tab);
+  });
+  document.getElementById('main-scroll').scrollTop=0;
+  if(tab==='home'){
+    if(curUser)document.getElementById('home-greet').textContent='¡Hola, '+curUser.nombre.split(' ')[0]+'!';
+    const hm=document.getElementById('home-matches');hm.innerHTML='';
+    MATCHES.slice(0,3).forEach(m=>renderCard(m,hm));
+    updateHomeStats();
+  }
+  if(tab==='partidos'){renderGroupStrip();renderPartidos();}
+  if(tab==='ranking')await renderRanking();
+  if(tab==='perfil')renderProfile();
+}
+
+(async()=>{
+  try{
+    const saved=localStorage.getItem('spm_session');
+    if(saved){
+      const s=JSON.parse(saved);
+      const rows=await sbGet('usuarios',`username=eq.${s.username}&select=*`);
+      if(rows&&rows[0]&&rows[0].password===s.password){
+        curUser=rows[0];await launchApp();return;
+      }
+    }
+  }catch(e){console.log('No session');}
+})();
+</script>
+</div>
+</body>
+</html>
